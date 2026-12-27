@@ -1,0 +1,118 @@
+:root {
+	font-family: serif;
+	--content-width: 40rem;
+}
+
+
+/* MARK: Body */
+body {
+	margin: 0;
+	padding: 0;
+}
+
+/* MARK: Content */
+#content {
+	padding: 30px;
+	margin: 0 auto;
+
+	max-width: calc( var(--content-width) + 30px );
+	height: 100vh;
+	box-sizing: border-box;
+	overflow: auto;
+}
+
+/* MARK: Headings */
+h1 { /* title */
+	margin-bottom: 5px;
+	margin-top: 0;
+	font-size: 2.4rem;
+	text-shadow: 5px 4px 4px #00000020;
+}
+h2 { /* subtitle */
+	margin-top: 0; 
+	font-style: italic; 
+	font-weight: normal; 
+	font-size: 1.3rem; 
+}
+h3 { /* related passages */
+	margin-top: 80px;
+	font-size: 1.4rem;
+	margin-bottom: 0;
+}
+
+
+/* MARK: Verse */
+#verse {
+	margin-top: 70px;
+}
+
+#date {
+	font-size: 1.1rem;
+	font-weight: bold;
+}
+
+.verse1 {
+
+	text-shadow: 3px 3px 2px #00000030;
+
+	margin-top: 10px;
+	font-size: 2.1rem;
+	font-style: italic;
+
+	/* Medium font weight if possible */
+	font-weight: 500;
+
+/*	hanging indent		*/
+	    padding-left: 1rem;
+	  text-indent: 1rem;
+}
+
+.reference1 {
+	font-size: 1.2rem;
+	
+	    padding-left: 1rem;
+	  text-indent: 1rem;
+
+	margin-top: 5px;
+}
+
+/* MARK: Related Passages */
+#suggest {
+	font-size: 0.8rem;
+}
+#related-passages {
+	margin-top: 20px;
+}
+.related {
+	padding-left: 10px;
+	margin-bottom: 20px;
+}
+.related-header {
+	font-size: 1.1rem;
+	font-weight: 550;
+}
+.verse2 {
+	margin-top: 10px;
+	font-size: 1.4rem;
+	font-style: italic;
+
+	font-weight: 500;
+
+	text-indent: -1.6rem;
+	padding-left: 1rem;
+
+	margin-bottom: 5px;
+}
+.reference2 {
+	font-size: 1rem;
+	/* text-indent: 1rem; */
+}
+
+
+/* MARK: noscript */
+
+noscript {
+	color: red;
+	font-size: 1.5rem;
+	font-weight: bold;
+}

@@ -1,0 +1,68 @@
+import { fetchRelated } from "./add-related.js"
+import { fetchVerse } from "./fetchVerse.js"
+import { chapterIndexing } from "./mapping.js"
+import type { pinpoint } from "./model_pinpoint.js"
+import { renderDailyProverb } from "./renderDailyProverb.js"
+
+
+export const translation = "BSB"
+
+async function getProverbOfDay(): Promise<{ firstVerse: string, reference: string, rawReference: string }> {
+	const date = new Date()
+	const year = date.getFullYear().toString()
+	const month = date.getMonth().toString()
+	const day = date.getDate().toString()
+
+	const seed = parseInt(year + month + day)
+
+	const maxVerse = Array.from(chapterIndexing.keys())[chapterIndexing.size - 1]
+
+	const BIG_PRIME = 1103515245
+	const index = ((seed * BIG_PRIME) + 12345) % maxVerse
+	// console.log("Today's index: ", index)
+
+	const chapterKey: number | undefined = Array.from(chapterIndexing.keys()).findLast((value) => (value <= index))
+	if (chapterKey === undefined) {
+		throw new Error("Resulting index not present in verses")
+	}
+	// console.log("identified chapter key: ", chapterKey)
+	const chapter: number | undefined = chapterIndexing.get(chapterKey)
+	console.log("Chapter: ", chapter)
+	if (!chapter) {
+		throw new Error("Resulting index not present in verses")
+	}
+	const verse: number = (index - chapterKey)
+	console.log("Verse number: ", verse)
+
+	const pin: pinpoint = {
+		book: "Pro",
+		start: {
+			chapter: chapter,
+			verse: verse
+		},
+		end: undefined
+	}
+
+	const verseContent = await fetchVerse(pin)
+	
+	return verseContent
+
+}
+
+try {
+	const date = new Date().toLocaleDateString(undefined, {
+		weekday: 'short',
+		year: 'numeric',
+		month: 'short',
+		day: 'numeric',
+	  })
+	const verse = await getProverbOfDay()
+	renderDailyProverb(date, verse.firstVerse, verse.reference)
+
+	fetchRelated(verse.rawReference)
+} catch (error) {
+	console.error(error)
+}
+
+
+export { }

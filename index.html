@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!-- <title>Proverb of the Day</title> -->
+	<link rel="stylesheet" href="style.css">
+
+	
+
+	<script src="index.js" type="module" defer></script>
+
+	<link rel="icon" type="image/png" href="" />
+	<script>
+		const setFavicon = (emoji) => {
+			const canvas = document.createElement('canvas');
+			canvas.height = 32;
+			canvas.width = 32;
+
+			const ctx = canvas.getContext('2d');
+			ctx.font = '28px serif';
+			ctx.fillText(emoji, -2, 24);
+
+			const favicon = document.querySelector('link[rel=icon]');
+			if (favicon) { favicon.href = canvas.toDataURL(); }
+		}
+
+		setFavicon('👑');
+	</script>
+	
+</head>
+<body>
+	<div id="content">
+		<h1>daily-proverb.net</h1>
+		<h2>Nuggets of wisdom from Solomon, Proverbs 10&ndash;22</h2>
+
+		<a href="https://github.com/the-trumpeter/daily-proverb">GitHub Repository</a><br/>
+		<a href="https://docs.google.com/forms/d/e/1FAIpQLSe0IqyKbtYFzOHKc5HcLb2OV4ug2s_gq1HL9nTNu1hxfssgVA/viewform?usp=header">Suggest a related passage</a>
+
+		<noscript>JavaScript is required. Please enable JavaScript.</noscript>
+
+		
+
+		<div id="verse">
+
+			<span id="date"></span>
+
+			<div class="verse1">
+				"<span id="verse-text"></span>"
+			</div>
+
+			<div class="reference1" id="reference"></div>
+		</div>
+
+
+		<h3>Related Passages</h3>
+		<a id="suggest" href="https://docs.google.com/forms/d/e/1FAIpQLSe0IqyKbtYFzOHKc5HcLb2OV4ug2s_gq1HL9nTNu1hxfssgVA/viewform?usp=header">Suggest</a>
+		<div id="related-passages">
+		</div>
+
+
+
+	</div>
+</body>
+</html>
