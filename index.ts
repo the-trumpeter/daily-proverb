@@ -3,6 +3,7 @@ import { fetchVerse } from "./fetchVerse.js"
 import { chapterIndexing } from "./mapping.js"
 import type { pinpoint } from "./model_pinpoint.js"
 import { renderDailyProverb } from "./renderDailyProverb.js"
+import { } from "./share.js"
 
 
 export const translation = "BSB"
@@ -49,6 +50,12 @@ async function getProverbOfDay(): Promise<{ firstVerse: string, reference: strin
 
 }
 
+export var shareable: {
+    firstVerse: string;
+    reference: string;
+    rawReference: string;
+} | undefined = undefined
+
 try {
 	const date = new Date().toLocaleDateString(undefined, {
 		weekday: 'short',
@@ -58,8 +65,10 @@ try {
 	  })
 	const verse = await getProverbOfDay()
 	renderDailyProverb(date, verse.firstVerse, verse.reference)
+	shareable = verse
 
 	fetchRelated(verse.rawReference)
+
 } catch (error) {
 	console.error(error)
 }
