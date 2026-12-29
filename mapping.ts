@@ -16,14 +16,23 @@ const psalmsChapterLengths = new Map([
 	[22, 16]
 ])
 
-// accumulative verses: chapter
-export let chapterIndexing: Map<number, number> = new Map();
-let runningTotal = 0;
-
-for (const [chapter, verseCount] of psalmsChapterLengths) {
-	runningTotal += verseCount;
-	chapterIndexing.set(runningTotal, chapter);
-}
+/** The accumulative number of verses mapped to each chapter of Psalms, starting at 10.
+ */
+export const chapterIndexing = new Map([
+	[0, 10],
+	[32, 11],
+	[63, 12],
+	[91, 13],
+	[116, 14],
+	[151, 15],
+	[184, 16],
+	[217, 17],
+	[245, 18],
+	[269, 19],
+	[298, 20],
+	[328, 21],
+	[359, 22]
+])
 
 // console.log(chapterIndexing)
 

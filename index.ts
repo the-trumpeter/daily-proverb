@@ -26,7 +26,9 @@ async function getProverbOfDay(): Promise<{ firstVerse: string, reference: strin
 	)
 	console.info("Today's index: ", index)
 
-	const chapterKey: number | undefined = Array.from(chapterIndexing.keys()).findLast((value) => (value <= index))
+	const chapterKey: number | undefined = Array.from(chapterIndexing.keys())
+		.sort((a, b) => a - b)
+		.findLast((key) => (key < index))
 	if (chapterKey === undefined) {
 		throw new Error("Resulting index not present in verses")
 	}
