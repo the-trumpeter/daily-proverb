@@ -22,7 +22,7 @@ export function bibleGatewayLink(pin: pinpoint): string {
 
 	var search = `${pin.book}+${pin.start.chapter}:${pin.start.verse}`
 	if (pin.end) {
-		search = search + `${pin.end.chapter}:${pin.end.verse+1}`
+		search = search + `-${pin.end.chapter}:${pin.end.verse+1}`
 	}
 	return `https://www.biblegateway.com/passage/?search=${search}&version=NIV`
 }
