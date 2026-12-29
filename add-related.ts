@@ -24,6 +24,8 @@ export async function addRelatedField(heading: string | undefined, pinpoint: pin
 	if (!pinpoint.end) { //assuming passage is one verse
 		verse = (await fetchVerse(pinpoint)).firstVerse
 		verse = `"${verse}"`
+	} else {
+		verse = ""
 	}
 
 	// Bible Gateway Link
