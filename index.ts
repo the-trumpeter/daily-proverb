@@ -11,22 +11,23 @@ export const translation = "BSB"
 async function getProverbOfDay(): Promise<{ firstVerse: string, reference: string, rawReference: string }> {
 	const date = new Date()
 	const year = date.getFullYear().toString()
-	const month = date.getMonth().toString()
+	const month = (date.getMonth() + 1).toString()
 	const day = date.getDate().toString()
 
 	const seed = parseInt(year + month + day)
+	console.debug("seed: ", seed)
 
 	const maxVerse = Array.from(chapterIndexing.keys())[chapterIndexing.size - 1]
 
 	const BIG_PRIME = 1103515245
 	const index = ( ((seed * BIG_PRIME) + 12345) % maxVerse ) + 1
-	// console.log("Today's index: ", index)
+	console.info("Today's index: ", index)
 
 	const chapterKey: number | undefined = Array.from(chapterIndexing.keys()).findLast((value) => (value <= index))
 	if (chapterKey === undefined) {
 		throw new Error("Resulting index not present in verses")
 	}
-	// console.log("identified chapter key: ", chapterKey)
+	console.info("identified chapter key: ", chapterKey)
 	const chapter: number | undefined = chapterIndexing.get(chapterKey)
 	console.log("Chapter: ", chapter)
 	if (!chapter) {
