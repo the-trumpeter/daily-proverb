@@ -19,8 +19,11 @@ async function getProverbOfDay(): Promise<{ firstVerse: string, reference: strin
 
 	const maxVerse = Array.from(chapterIndexing.keys())[chapterIndexing.size - 1]
 
-	const BIG_PRIME = 1103515245
-	const index = ( ((seed * BIG_PRIME) + 12345) % maxVerse ) + 1
+	const BIG_PRIME = 1103515245n
+
+	const index = Number(
+		((BigInt(seed) * BIG_PRIME + 12345n) % BigInt(maxVerse)) + 1n
+	)
 	console.info("Today's index: ", index)
 
 	const chapterKey: number | undefined = Array.from(chapterIndexing.keys()).findLast((value) => (value <= index))
