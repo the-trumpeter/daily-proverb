@@ -1,3 +1,6 @@
+If you're new to Christianity, you can read the bible for free at [Bible Gateway](https://www.biblegateway.com/versions/New-International-Version-NIV-Bible/#booklist)
+
+
 ## Development
 
 Run `npm run dev` for a local development server.
