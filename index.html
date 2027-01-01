@@ -30,38 +30,50 @@
 	
 </head>
 <body>
-	<div id="content">
-		<h1>daily-proverb.com</h1>
-		<h2>Nuggets of wisdom from Solomon, Proverbs 10&ndash;22</h2>
+	<div id="page">
 
-		<a href="https://github.com/the-trumpeter/daily-proverb">GitHub Repository</a><br/>
-		<a href="https://docs.google.com/forms/d/e/1FAIpQLSe0IqyKbtYFzOHKc5HcLb2OV4ug2s_gq1HL9nTNu1hxfssgVA/viewform?usp=header">Suggest a related passage</a>
+		<div id="content">
+			<h1>daily-proverb.com</h1>
+			<h2>Nuggets of wisdom from Solomon, Proverbs 10&ndash;22</h2>
 
-		<noscript>JavaScript is required. Please enable JavaScript.</noscript>
+
+			<noscript>JavaScript is required. Please enable JavaScript.</noscript>
+
+			
+			<!-- MARK: Daily Proverb -->
+			<div id="verse">
+
+				<span id="date"></span>
+
+				<div class="verse1">
+					"<span id="verse-text"></span>"
+				</div>
+
+				<div style="display: flex; flex-direction: row; align-items: center;">
+					<div class="reference1" id="reference"></div>
+					<button id="sharebutton">Share</button>
+				</div>
+			</div>
+
+
+			<!-- MARK: Related Passages -->
+			<h3>Related Passages</h3>
+
+			<div id="related-passages"></div>
+
+			
+
+		</div>
 
 		
-
-		<div id="verse">
-
-			<span id="date"></span>
-
-			<div class="verse1">
-				"<span id="verse-text"></span>"
+		<footer>
+			<hr>
+			<a href="https://github.com/the-trumpeter/daily-proverb">GitHub Repository</a>
+			<div style="margin-top: 10px;">
+				<b>Sources:</b> <a href="https://bible.helloao.org/">AO Lab</a>, <a href="https://www.biblegateway.com/">Bible
+					Gateway</a>, <a href="https://www.openbible.info/">OpenBible.info</a>
 			</div>
-
-			<div style="display: flex; flex-direction: row; align-items: center;">
-				<div class="reference1" id="reference"></div>
-				<button id="sharebutton">Share</button>
-			</div>
-		</div>
-
-
-		<h3>Related Passages</h3>
-		<a id="suggest" href="https://docs.google.com/forms/d/e/1FAIpQLSe0IqyKbtYFzOHKc5HcLb2OV4ug2s_gq1HL9nTNu1hxfssgVA/viewform?usp=header">Suggest</a>
-		<div id="related-passages">
-		</div>
-
-
+		</footer>
 
 	</div>
 </body>

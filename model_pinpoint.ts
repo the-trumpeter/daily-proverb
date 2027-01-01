@@ -1,29 +1,26 @@
-export interface pinpoint {
-	book: string,
-	start: {
-		chapter: number,
-		verse: number
-	},
-	end: {
-		chapter: number,
-		verse: number
-	} | undefined,
-}
+export class Pinpoint {
+	book: string;
+	start: { chapter: number; verse: number };
+	end?: { chapter: number; verse: number };
 
-export function reference(pin: pinpoint): string {
-	if (pin.end) {
-		return `${pin.book} ${pin.start.chapter}:${pin.start.verse}\u2013${pin.end.chapter}:${pin.end.verse}`
-	} else {
-		return `${pin.book} ${pin.start.chapter}:${pin.start.verse}`
+	constructor(book: string, start: { chapter: number; verse: number }, end?: { chapter: number; verse: number }) {
+		this.book = book;
+		this.start = start;
+		this.end = end;
+	}
+
+	get reference(): string {
+		if (this.end) {
+			return `${this.book} ${this.start.chapter}:${this.start.verse}–${this.end.chapter}:${this.end.verse}`;
+		}
+		return `${this.book} ${this.start.chapter}:${this.start.verse}`;
+	}
+
+	get link(): string {
+		let search = `${this.book}+${this.start.chapter}:${this.start.verse}`;
+		if (this.end) {
+			search += `-${this.end.chapter}:${this.end.verse}`;
+		}
+		return `https://www.biblegateway.com/passage/?search=${search}&version=NIV`;
 	}
 }
-export function bibleGatewayLink(pin: pinpoint): string {
-	//	https://www.biblegateway.com/passage/?search=Luk+15:11-15:32&version=NIV
-
-	var search = `${pin.book}+${pin.start.chapter}:${pin.start.verse}`
-	if (pin.end) {
-		search = search + `-${pin.end.chapter}:${pin.end.verse+1}`
-	}
-	return `https://www.biblegateway.com/passage/?search=${search}&version=NIV`
-}
-export { }

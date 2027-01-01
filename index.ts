@@ -1,14 +1,14 @@
-import { fetchRelated } from "./add-related.js"
 import { fetchVerse } from "./fetchVerse.js"
 import { chapterIndexing } from "./mapping.js"
-import type { pinpoint } from "./model_pinpoint.js"
+import { Pinpoint } from "./model_pinpoint.js"
 import { renderDailyProverb } from "./renderDailyProverb.js"
 import { } from "./share.js"
+import { fetchReferences } from "./parseReferences.js"
 
 
 export const translation = "BSB"
 
-async function getProverbOfDay(): Promise<{ firstVerse: string, reference: string, rawReference: string }> {
+async function getProverbOfDay(): Promise<{ firstVerse: string, reference: string, rawReference: string, pinpoint: Pinpoint }> {
 	const date = new Date()
 	const year = date.getFullYear().toString()
 	const month = (date.getMonth() + 1).toString()
@@ -41,18 +41,14 @@ async function getProverbOfDay(): Promise<{ firstVerse: string, reference: strin
 	const verse: number = (index - chapterKey)
 	console.log("Verse number: ", verse)
 
-	const pin: pinpoint = {
-		book: "Pro",
-		start: {
-			chapter: chapter,
-			verse: verse
-		},
-		end: undefined
-	}
+	const pin: Pinpoint = new Pinpoint("Pro", {
+		chapter: chapter,
+		verse: verse
+	})
 
 	const verseContent = await fetchVerse(pin)
 	
-	return verseContent
+	return { ...verseContent, pinpoint: pin }
 
 }
 
@@ -60,6 +56,7 @@ export var shareable: {
     firstVerse: string;
     reference: string;
     rawReference: string;
+    pinpoint: Pinpoint;
 } | undefined = undefined
 
 try {
@@ -73,7 +70,7 @@ try {
 	renderDailyProverb(date, verse.firstVerse, verse.reference)
 	shareable = verse
 
-	fetchRelated(verse.rawReference)
+	fetchReferences(verse.pinpoint)
 
 } catch (error) {
 	console.error(error)

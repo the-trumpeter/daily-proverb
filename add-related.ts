@@ -11,31 +11,25 @@
 */
 
 import { fetchVerse } from "./fetchVerse.js"
-import { bibleGatewayLink, pinpoint, reference } from "./model_pinpoint.js"
+import { Pinpoint } from "./model_pinpoint.js"
 
 
-export async function addRelatedField(heading: string | undefined, pinpoint: pinpoint) {
+export async function addRelatedField(heading: string | undefined, pinpoint: Pinpoint) {
 
 	// Find Reference
-	const ref = reference(pinpoint)
+	const ref = pinpoint.reference
 
 	// Find Verse
-	var verse: string | undefined
-	if (!pinpoint.end) { //assuming passage is one verse
-		verse = (await fetchVerse(pinpoint)).firstVerse
-		verse = `"${verse}"`
-	} else {
-		verse = ""
-	}
+	const verse = `"${(await fetchVerse(pinpoint)).firstVerse}"`
 
 	// Bible Gateway Link
-	const link = bibleGatewayLink(pinpoint)
+	const link = pinpoint.link
 
 
-	
+	const head = heading ?? ""
 	const html = `
 		<div class="related">
-			<div class="related-header">${heading}</div>
+			<div class="related-header">${head}</div>
 			<div class="verse2">
 				<span>${verse}</span>
 			</div>
@@ -49,29 +43,5 @@ export async function addRelatedField(heading: string | undefined, pinpoint: pin
 	relatedContainer?.insertAdjacentHTML("beforeend", html)
 
 }
-
-interface RelatedPassage {
-	proverb: string
-	heading: string
-	passage: pinpoint
-}
-
-export async function fetchRelated(reference: string) {
-
-	const response = await fetch('./related-passages.json');
-	const data = await response.json();
-	const relevant = data.related_passages.filter((x: RelatedPassage) => x.proverb == reference)
-
-	const container = document.getElementById("related-passages")
-	if (container) {
-		container.innerHTML = ""
-	}
-	
-	for (const passage of relevant) {
-		const related = passage as RelatedPassage;
-		addRelatedField(related.heading, related.passage)
-	}
-}
-
 
 export { }
